@@ -644,6 +644,14 @@
       whenToUse: "Daily, or any time you want help with customer-call hygiene. Say “run my coach,” “grade my agendas,” “prime my customers,” or ask for help drafting a follow-up after a call.",
       output: "A supportive check-in on three habits: whether the last business day's customer calls got a timely follow-up (with coaching on the email), an A/B/C/F grade and suggested rewrite for the agenda on every customer call over the next five business days, and drafted pre-call priming emails. It then offers meeting prep for today's calls. It can be set up as an 8am weekday run.",
       requires: ["Gmail", "Google Calendar", "Snowflake Agent MCP (optional)"]
+    },
+    {
+      id: "mira-skill-recommender", lab: true, command: "/mira-skill-recommender", title: "MIRA skill recommender",
+      addUrl: "",
+      companions: ["client-vault-helper", "digital-pooled-helper", "kickoff-helper"],
+      whenToUse: "When you want a customer using Mira Studio and aren't sure which skill to start with, or when a customer asks for a report with specific metrics over a time frame. Say “which MIRA skill for [customer],” “what should we put in Mira for [customer],” “recommend skills for this account,” “help me get [customer] using Mira Studio,” “the customer wants a report with [metrics] over [time],” or “build a MIRA skill for [customer].” It works for a new account (starter set), for getting an existing customer to try Mira, and for a specific report request. Media monitoring is the default case. It pairs naturally with the routing-thread skills, since it reads the same thread.",
+      output: "One clear call per skill: use a MIRA Studio library skill as-is, use it with specific edits, or build a custom one. For a new account you get up to three ranked starter skills, each with why it fits, what they get, and a first prompt to try. For getting a customer to try Mira, you get one skill to start with and a follow-up to show range. For a report request, you get the ask mapped metric by metric against the closest skill, the exact edits needed, and one to three optional extras. When an edit or custom skill is needed, it drafts the full text to paste into Mira Studio, with hand-off steps. It reads the evidence itself (routing thread, scoping doc, VoCAgent or Gong summary, Granola calls, customer emails), says how confident it is and why, and tells you how old its skill library snapshot is, because new library skills may have been added since. Share of voice, category reports, media lists, and Klear tracking have no library skill, so it says so and offers a custom build only if you want one. It doesn't run analyses, create anything in Mira, or contact the customer. Edited or custom skills are not tested in Studio, so run them once on the customer's real brand before showing the customer.",
+      requires: ["Slack", "Google Drive", "Gmail", "Granola", "Snowflake Agent MCP"]
     }
   ];
 
